@@ -47,14 +47,11 @@ public:
     Database& operator=(const Database&) = delete;
 
     // ── Create ────────────────────────────────────────────────────────────
-    Contact create(const std::string& name, const std::string& phone,
-                   const std::string& email, const std::string& memo) {
+    Contact create(const std::string& name, const std::string& email) {
         Contact c;
         c.id    = next_id_++;
         c.name  = name;
-        c.phone = phone;
         c.email = email;
-        c.memo  = memo;
         records_.push_back(c);
         save();
         return c;
@@ -80,9 +77,7 @@ public:
         std::vector<Contact> result;
         for (const auto& c : records_) {
             if (to_lower(c.name) .find(q) != std::string::npos ||
-                to_lower(c.phone).find(q) != std::string::npos ||
-                to_lower(c.email).find(q) != std::string::npos ||
-                to_lower(c.memo) .find(q) != std::string::npos)
+                to_lower(c.email).find(q) != std::string::npos)
                 result.push_back(c);
         }
         return result;

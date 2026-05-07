@@ -6,16 +6,14 @@
 
 inline void cmd_create(Database& db) {
     std::cout << "\n╔══ 새 연락처 추가 (Create) ══╗\n";
-    std::string name  = input_line("  이름     : ");
-    std::string phone = input_line("  전화번호  : ");
-    std::string email = input_line("  이메일   : ");
-    std::string memo  = input_line("  메모     : ");
+    std::string name  = input_line("  이름   : ");
+    std::string email = input_line("  이메일 : ");
 
     if (name.empty()) {
         std::cout << "  [오류] 이름은 필수 항목입니다.\n";
         return;
     }
-    Contact c = db.create(name, phone, email, memo);
+    Contact c = db.create(name, email);
     std::cout << "  [완료] ID " << c.id << " 로 저장되었습니다.\n";
 }
 
@@ -37,7 +35,7 @@ inline void cmd_read_by_id(Database& db) {
 
 inline void cmd_search(Database& db) {
     std::cout << "\n╔══ 키워드 검색 (Search) ══╗\n";
-    std::string q = input_line("  검색어 (이름/전화/이메일/메모): ");
+    std::string q = input_line("  검색어 (이름/이메일): ");
     if (q.empty()) { std::cout << "  검색어를 입력하세요.\n"; return; }
     auto result = db.search(q);
     std::cout << "  " << result.size() << "건 검색됨\n";
@@ -62,10 +60,8 @@ inline void cmd_update(Database& db) {
     };
 
     Contact updated = *c;
-    updated.name  = edit("이름    ", c->name);
-    updated.phone = edit("전화번호", c->phone);
-    updated.email = edit("이메일  ", c->email);
-    updated.memo  = edit("메모    ", c->memo);
+    updated.name  = edit("이름  ", c->name);
+    updated.email = edit("이메일", c->email);
 
     db.update(id, updated);
     std::cout << "  [완료] ID " << id << " 이(가) 수정되었습니다.\n";

@@ -7,11 +7,9 @@
 
 // ── 열 너비 상수 ─────────────────────────────────────────────────────────────
 constexpr int COL_ID    =  4;
-constexpr int COL_NAME  = 12;
-constexpr int COL_PHONE = 15;
-constexpr int COL_EMAIL = 24;
-constexpr int COL_MEMO  = 20;
-constexpr int TABLE_WIDTH = COL_ID + COL_NAME + COL_PHONE + COL_EMAIL + COL_MEMO + 9;
+constexpr int COL_NAME  = 16;
+constexpr int COL_EMAIL = 30;
+constexpr int TABLE_WIDTH = COL_ID + COL_NAME + COL_EMAIL + 6;
 
 // ── 유틸리티 ─────────────────────────────────────────────────────────────────
 
@@ -44,18 +42,14 @@ inline void print_header() {
     print_line();
     std::cout << "| " << pad("ID",     COL_ID)
               << "| " << pad("이름",   COL_NAME)
-              << "| " << pad("전화",   COL_PHONE)
-              << "| " << pad("이메일", COL_EMAIL)
-              << "| " << pad("메모",   COL_MEMO) << "|\n";
+              << "| " << pad("이메일", COL_EMAIL) << "|\n";
     print_line();
 }
 
 inline void print_row(const Contact& c) {
     std::cout << "| " << pad(std::to_string(c.id), COL_ID)
               << "| " << pad(c.name,  COL_NAME)
-              << "| " << pad(c.phone, COL_PHONE)
-              << "| " << pad(c.email, COL_EMAIL)
-              << "| " << pad(c.memo,  COL_MEMO) << "|\n";
+              << "| " << pad(c.email, COL_EMAIL) << "|\n";
 }
 
 inline void print_contacts(const std::vector<Contact>& list) {

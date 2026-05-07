@@ -8,7 +8,7 @@
 - [x] `main.cpp` → 부트스트랩(진입점)만 남김
 
 ### 2. Database API 개선
-- [x] `update(int, string×4)` → `update(int, const Contact&)` 로 단순화
+- [x] `update(int, string×2)` → `update(int, const Contact&)` 로 단순화
 - [x] `find_by_id` const 오버로드 추가
 - [x] `to_lower` 유틸리티 private 메서드로 추출 — `search()` 내 중복 제거
 
@@ -35,8 +35,11 @@
 - [ ] `Database` CRUD 통합 테스트 (임시 파일 사용)
 - [ ] `display_width` 유틸리티 테스트 (ASCII, 한글, 이모지 혼합)
 
+### 8. Contact 필드 구성
+- [x] `phone`, `memo` 필드 제거 — `id`, `name`, `email` 만 유지
+
 ### 7. 기능 확장
 - [ ] 정렬 옵션 — 이름/ID 오름차순·내림차순
 - [ ] 페이지네이션 — 목록이 많을 때 n건씩 표시
 - [ ] CSV 내보내기 / 가져오기
-- [ ] 필드 추가 — 생년월일, 그룹, 즐겨찾기 등
+- [ ] 필드 추가 — 생년월일, 그룹, 즐겨찾기 등 (phone/memo 제외)

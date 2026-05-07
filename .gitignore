@@ -1,0 +1,22 @@
+# Visual Studio
+.vs/
+x64/
+x86/
+Debug/
+Release/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+ipch/
+
+# Build output
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# JSON data file (런타임 생성)
+contacts.json
